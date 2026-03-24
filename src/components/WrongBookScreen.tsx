@@ -33,7 +33,7 @@ const WrongBookScreen: React.FC<WrongBookScreenProps> = ({
         <div className="container mx-auto px-4 py-16 text-center">
           <p className="text-gray-500 text-lg">暂无错题，太棒了！🎉</p>
           <button
-            className="mt-6 px-6 py-3 bg-primary text-white rounded-lg"
+            className="mt-6 px-6 py-3 bg-primary text-white rounded-[24px]"
             onClick={onBack}
           >
             返回主页
@@ -56,7 +56,7 @@ const WrongBookScreen: React.FC<WrongBookScreenProps> = ({
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center">
             <button
-              className="mr-4 p-2 -ml-2 hover:bg-blue-600 rounded"
+              className="mr-4 p-2 -ml-2 hover:bg-blue-600 rounded-[54px]"
               onClick={onBack}
             >
               ← 返回
@@ -68,7 +68,7 @@ const WrongBookScreen: React.FC<WrongBookScreenProps> = ({
 
       <div className="container mx-auto px-4 py-6">
         {/* 统计信息 */}
-        <div className="bg-white rounded-lg shadow-md p-4 mb-6">
+        <div className="bg-white rounded-[24px] shadow-md p-4 mb-6">
           <h3 className="text-lg font-semibold text-gray-800 mb-3">错题统计</h3>
           <div className="grid grid-cols-3 gap-4 text-center">
             <div>
@@ -89,13 +89,13 @@ const WrongBookScreen: React.FC<WrongBookScreenProps> = ({
         {/* 操作按钮 */}
         <div className="space-y-3 mb-6">
           <button
-            className="w-full py-3 px-4 bg-green-500 hover:bg-green-600 text-white rounded-lg font-medium"
+            className="w-full py-3 px-4 bg-green-500 hover:bg-green-600 text-white rounded-[24px] font-medium"
             onClick={() => onStartQuiz(questions)}
           >
             📝 开始复习所有错题
           </button>
           <button
-            className="w-full py-3 px-4 bg-orange-500 hover:bg-orange-600 text-white rounded-lg font-medium"
+            className="w-full py-3 px-4 bg-orange-500 hover:bg-orange-600 text-white rounded-[24px] font-medium"
             onClick={onClearWrong}
           >
             🗑️ 清空错题本
@@ -110,7 +110,7 @@ const WrongBookScreen: React.FC<WrongBookScreenProps> = ({
 
             const subjects = [...new Set(levelQuestions.map(q => q.subject))];
             return (
-              <div key={level} className="bg-white rounded-lg shadow-md overflow-hidden">
+              <div key={level} className="bg-white rounded-[24px] shadow-md overflow-hidden">
                 <div className="bg-gray-50 px-4 py-3 border-b">
                   <h3 className="font-semibold text-gray-800">
                     {level} ({levelQuestions.length}题)

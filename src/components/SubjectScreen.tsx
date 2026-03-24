@@ -14,7 +14,7 @@ const SubjectScreen: React.FC<SubjectScreenProps> = ({ level, onSelectSubject, o
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center">
             <button
-              className="mr-4 p-2 -ml-2 hover:bg-blue-600 rounded"
+              className="mr-4 p-2 -ml-2 hover:bg-blue-600 rounded-[54px]"
               onClick={onBack}
             >
               ← 返回
@@ -29,7 +29,7 @@ const SubjectScreen: React.FC<SubjectScreenProps> = ({ level, onSelectSubject, o
           {level.subjects.map((subject) => (
             <div
               key={subject.id}
-              className="bg-white rounded-lg shadow-md overflow-hidden cursor-pointer hover:shadow-lg transition-shadow"
+              className="bg-white rounded-[24px] shadow-md overflow-hidden cursor-pointer hover:shadow-lg transition-shadow"
               onClick={() => onSelectSubject(subject)}
             >
               <div className="p-5">

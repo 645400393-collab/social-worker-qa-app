@@ -6,6 +6,10 @@ import { loadWrongQuestions } from '../utils/storage';
 interface HomeScreenProps {
   onSelectLevel: (level: Level) => void;
   onOpenWrongBook: () => void;
+  onOpenStats: () => void;
+  onStartRandomPractice: () => void;
+  onOpenMockPapers: (level: Level) => void;
+  onOpenPastPapers: (level: Level) => void;
   stats: {
     total: number;
     attempted: number;
@@ -13,7 +17,14 @@ interface HomeScreenProps {
   };
 }
 
-const HomeScreen: React.FC<HomeScreenProps> = ({ onSelectLevel, onOpenWrongBook, stats }) => {
+const HomeScreen: React.FC<HomeScreenProps> = ({
+  onSelectLevel,
+  onOpenWrongBook,
+  onOpenStats,
+  onStartRandomPractice,
+  onOpenMockPapers,
+  onOpenPastPapers,
+}) => {
   const wrongCount = loadWrongQuestions().length;
 
   return (
@@ -24,35 +35,29 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ onSelectLevel, onOpenWrongBook,
           <p className="text-blue-100">免费刷题，一次通过</p>
         </div>
 
-        {stats.attempted > 0 && (
-          <div className="bg-white rounded-lg shadow-lg p-4 mb-6">
-            <h2 className="text-lg font-semibold text-gray-800 mb-3">学习统计</h2>
-            <div className="grid grid-cols-4 gap-3 text-center">
-              <div>
-                <div className="text-2xl font-bold text-blue-600">{stats.attempted}</div>
-                <div className="text-sm text-gray-500">已做题</div>
-              </div>
-              <div>
-                <div className="text-2xl font-bold text-green-600">{stats.correct}</div>
-                <div className="text-sm text-gray-500">正确题</div>
-              </div>
-              <div>
-                <div className="text-2xl font-bold text-purple-600">
-                  {stats.attempted > 0 ? Math.round((stats.correct / stats.attempted) * 100) : 0}%
-                </div>
-                <div className="text-sm text-gray-500">正确率</div>
-              </div>
-              <div>
-                <div className="text-2xl font-bold text-red-600">{wrongCount}</div>
-                <div className="text-sm text-gray-500">错题</div>
-              </div>
-            </div>
-          </div>
-        )}
+        {/* 快捷功能入口 */}
+        <div className="grid grid-cols-2 gap-4 mb-6">
+          <button
+            className="bg-white rounded-[24px] shadow-lg p-4 hover:shadow-xl transition-shadow"
+            onClick={onOpenStats}
+          >
+            <div className="text-3xl mb-2">📊</div>
+            <div className="text-lg font-semibold text-gray-800">学习统计</div>
+            <p className="text-xs text-gray-500 mt-1">查看学习进度</p>
+          </button>
+          <button
+            className="bg-white rounded-[24px] shadow-lg p-4 hover:shadow-xl transition-shadow"
+            onClick={onStartRandomPractice}
+          >
+            <div className="text-3xl mb-2">🔀</div>
+            <div className="text-lg font-semibold text-gray-800">随机练习</div>
+            <p className="text-xs text-gray-500 mt-1">全局随机刷题</p>
+          </button>
+        </div>
 
         {wrongCount > 0 && (
           <div
-            className="bg-red-50 border-2 border-red-300 rounded-lg shadow-lg overflow-hidden cursor-pointer hover:shadow-xl transition-shadow mb-6"
+            className="bg-red-50 border-2 border-red-300 rounded-[24px] shadow-lg overflow-hidden cursor-pointer hover:shadow-xl transition-shadow mb-6"
             onClick={onOpenWrongBook}
           >
             <div className="p-4 flex justify-between items-center">
@@ -69,7 +74,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ onSelectLevel, onOpenWrongBook,
           {levels.map((level) => (
             <div
               key={level.id}
-              className="bg-white rounded-lg shadow-lg overflow-hidden cursor-pointer hover:shadow-xl transition-shadow"
+              className="bg-white rounded-[24px] shadow-lg overflow-hidden cursor-pointer hover:shadow-xl transition-shadow"
               onClick={() => onSelectLevel(level)}
             >
               <div className="p-6">
@@ -77,6 +82,32 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ onSelectLevel, onOpenWrongBook,
                 <p className="text-sm text-gray-500">
                   {level.subjects.length} 个科目
                 </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* 模拟试卷 & 历年真题 */}
+        <div className="mt-6 space-y-4">
+          {levels.map((level) => (
+            <div key={level.id} className="grid grid-cols-2 gap-4">
+              <div
+                className="bg-green-50 border-2 border-green-300 rounded-[24px] shadow-lg overflow-hidden cursor-pointer hover:shadow-xl transition-shadow"
+                onClick={() => onOpenMockPapers(level)}
+              >
+                <div className="p-4 text-center">
+                  <h3 className="text-lg font-semibold text-green-800">📝 模拟试卷</h3>
+                  <p className="text-sm text-green-600 mt-1">{level.name} 10套卷</p>
+                </div>
+              </div>
+              <div
+                className="bg-yellow-50 border-2 border-yellow-300 rounded-[24px] shadow-lg overflow-hidden cursor-pointer hover:shadow-xl transition-shadow"
+                onClick={() => onOpenPastPapers(level)}
+              >
+                <div className="p-4 text-center">
+                  <h3 className="text-lg font-semibold text-yellow-800">📅 历年真题</h3>
+                  <p className="text-sm text-yellow-600 mt-1">2020-2025年真题</p>
+                </div>
               </div>
             </div>
           ))}
